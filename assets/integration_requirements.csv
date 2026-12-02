@@ -1,0 +1,6 @@
+﻿Requirement,Test ID,Scenario,Expected result
+INT-01,UAT-01,Active / Suspended / Closed,Target status matches the mapping; reconcile by customer ID.
+INT-01,UAT-02,Unexpected status,Exception recorded; no target status change.
+INT-02,UAT-03,Missing customer ID,Reject record; no new or updated billing account.
+INT-03,UAT-04,Duplicate invoice ID,Do not create another reporting row; flag for review.
+INT-04,UAT-05,Invoice amount mismatch,Reconciliation flags discrepancy; investigate source and transformation.

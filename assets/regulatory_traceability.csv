@@ -1,0 +1,4 @@
+﻿Requirement,Specification,Expected behavior,Test,Acceptance criteria,Status
+REG-01,SRS-01,Authorized users only can view restricted record,VAL-01,Authorized role can view; unauthorized role denied,Proposed
+REG-02,SRS-02,Record access attempts for review,VAL-02,"Access attempt is recorded with user, time and outcome",Proposed
+REG-03,SRS-03,Remove access when no longer approved,VAL-03,Former role cannot access restricted record,Proposed
