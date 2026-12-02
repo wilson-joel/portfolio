@@ -52,19 +52,22 @@ ORDER BY AgeDays DESC;
 
 -- ---------------------------------------------------------------------
 -- 4. Production escape rate by sprint
--- Question: Are fewer defects reaching production over time?
--- Result: No. Escape rate rose from about 4-5% (S01-S03) to 15.8% (S08)
---         and 18.8% (S11). CASE keeps sprints with zero escapes (S09, S12).
+-- Denominator: all defects found in the sprint, not deployed stories.
+-- Retains every sprint, including those with no recorded defects.
+-- No defects = undefined rate (NULL), not zero percent.
 -- ---------------------------------------------------------------------
-SELECT
-  SprintFound,
-  COUNT(*) AS total_defects,
-  SUM(CASE WHEN FoundIn = 'Production' THEN 1 ELSE 0 END) AS production_escapes,
-  ROUND(SUM(CASE WHEN FoundIn = 'Production' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) AS escape_rate_pct
-FROM defects
-GROUP BY SprintFound
-ORDER BY SprintFound;
-
+WITH sprint_list AS (SELECT DISTINCT Sprint FROM sprints),
+counts AS (
+  SELECT SprintFound, COUNT(*) AS total_defects,
+    SUM(CASE WHEN FoundIn = 'Production' THEN 1 ELSE 0 END) AS production_escapes
+  FROM defects GROUP BY SprintFound
+)
+SELECT s.Sprint AS SprintFound,
+  COALESCE(c.total_defects, 0) AS total_defects,
+  COALESCE(c.production_escapes, 0) AS production_escapes,
+  ROUND(c.production_escapes * 100.0 / NULLIF(c.total_defects, 0), 1) AS escape_rate_pct
+FROM sprint_list s LEFT JOIN counts c ON s.Sprint = c.SprintFound
+ORDER BY s.Sprint;
 
 -- ---------------------------------------------------------------------
 -- 5. Open defects with sprint details (JOIN)
@@ -108,8 +111,8 @@ quality AS (
 SELECT
   d.Team,
   d.say_do_pct,
-  q.open_defects,
-  q.production_escapes
+  COALESCE(q.open_defects, 0) AS open_defects,
+  COALESCE(q.production_escapes, 0) AS production_escapes
 FROM delivery d
-JOIN quality q ON d.Team = q.Team
+LEFT JOIN quality q ON d.Team = q.Team
 ORDER BY d.say_do_pct DESC;

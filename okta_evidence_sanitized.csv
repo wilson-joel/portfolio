@@ -1,0 +1,23 @@
+﻿Evidence reference,Subject alias,Okta event type,Activity,Group,Application,Recorded outcome
+E01,User A,user.mfa.factor.activate,MFA factor activated,,,SUCCESS
+E02,User A,user.lifecycle.create,User created,,,SUCCESS
+E03,User A,user.account.update_password,Password updated,,,SUCCESS
+E04,User A,user.lifecycle.activate,Account activated,,,SUCCESS
+E05,User A,group.user_membership.add,Group membership added,Business Analysis,,SUCCESS
+E06,User A,application.user_membership.add,Application assignment added,,Salesforce.com,SUCCESS
+E07,User A,group.user_membership.remove,Group membership removed,Business Analysis,,SUCCESS
+E08,User A,application.user_membership.remove,Application assignment removed,Business Analysis,Salesforce.com,SUCCESS
+E09,User A,group.user_membership.add,Group membership added,Finance,,SUCCESS
+E10,User A,group.user_membership.remove,Group membership removed,Finance,,SUCCESS
+E11,User A,group.user_membership.add,Group membership added,Business Analysis,,SUCCESS
+E12,User A,application.user_membership.add,Application assignment added,,Salesforce.com,SUCCESS
+E13,User A,user.lifecycle.suspend,Account suspended,,,SUCCESS
+E14,User A,user.session.clear,Sessions cleared,,,SUCCESS
+E15,User A,application.user_membership.remove,Application assignment removed,,Salesforce.com,SUCCESS
+E16,User A,user.lifecycle.deactivate,Account deactivated,,,SUCCESS
+E17,User A,user.session.clear,Sessions cleared,,,SUCCESS
+E18,User A,application.user_membership.add,Application assignment added,,Salesforce.com,SUCCESS
+E19,User A,user.lifecycle.activate,Account activated,,,SUCCESS
+E20,User A,application.user_membership.remove,Application assignment removed,,Salesforce.com,SUCCESS
+E21,User A,user.lifecycle.deactivate,Account deactivated,,,SUCCESS
+E22,User A,user.session.clear,Sessions cleared,,,SUCCESS

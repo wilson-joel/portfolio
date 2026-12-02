@@ -1,0 +1,5 @@
+﻿Business role,CRM access,Billing/reporting access
+Billing operations,View customer / account status,View invoices; no permission to edit CRM roles
+Customer support,View assigned customer records,View billing status only
+Reporting analyst,Read approved reporting data,No write access to source CRM or billing
+Access administrator,Approved role assignment only,Provision/remove access through established workflow

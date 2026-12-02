@@ -1,15 +1,18 @@
-# Wilson Joel | Business Analyst Portfolio
+# Wilson Joel, CBAP, PMP | Business Analyst Portfolio
 
-Business Analyst (PMP, PMI-ACP) focused on requirements, process mapping, UAT, systems integration and data analysis with SQL and Power BI.
+[Live portfolio](https://wilson-joel.github.io/portfolio/)
 
-**Live site:** https://wilson-joel.github.io/portfolio/
+Selected business analysis work samples, with more than six years of professional experience across systems integration, FinTech and regulated software.
 
 ## Case studies
-1. **Sprint Intake Control (Payments Portfolio):** replacing verbal intake with a mapped, sized intake gate, one dashboard and a release/compliance tracker.
-2. **Delivery Health Analytics (Power BI + SQL):** a two-page Power BI dashboard and six SQL queries showing that four teams became more predictable while production escapes did not improve. Files: the SQL queries (`delivery_health_analysis.sql`), the sample data (`delivery_health_sample_data.xlsx`) and a SQLite database (`delivery_health.db`) you can query yourself.
-3. **Systems Integration Requirements (CRM > Billing > Reporting):** source-to-target mapping, exception handling, UAT and data validation.
 
-All three use sanitized or fictional sample data. No production data, real customer names, credentials or PHI.
+- [Enterprise systems integration](integration.html): source-to-target mapping, interface requirements, exceptions, access requirements, UAT and sanitized Okta lifecycle evidence.
+- [Delivery health and quality](analytics.html): original Power BI screenshots, SQL, Excel sample data and SQLite database.
+- [Sprint intake control](intake.html): payments process redesign, Jira story, test traceability and revised charter.
+- [Regulatory traceability](regulatory.html): illustrative requirements gap assessment and validation evidence.
 
-## Contact
-wsejoel@gmail.com | [LinkedIn](https://www.linkedin.com/in/wilsonjoel/)
+Examples are sanitized, reconstructed or fictional. Proposed requirements and tests are marked as such. The IAM sample preserves 22 event types and outcomes in chronological order, using a subject alias and local evidence references; the original export, exact timestamps and identifying metadata are excluded. The source environment is not established by the export. No credentials or PHI are included. The portfolio illustrates analysis methods; it is not proof of employer outcomes.
+
+Static HTML/CSS. No build step, analytics scripts or third-party font requests. Open `index.html` locally, or serve the root directory with GitHub Pages.
+
+Contact: [LinkedIn](https://www.linkedin.com/in/wilsonjoel/) or [email](mailto:wsejoel@gmail.com).

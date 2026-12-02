@@ -1,0 +1,7 @@
+﻿Story/defect,Test,Scenario,Expected result,Status
+PAY-201,UAT-01,Submit unmapped payment type,MAP_REQUIRED; no work item,Sample Pass
+PAY-201,UAT-02,"Submit mapped ACH, size 5",Draft story in refinement,Sample Pass
+PAY-214,UAT-03,ACH fails with BANK_TIMEOUT,Ledger status is HELD,Sample Pass
+PAY-214,UAT-04,Retry window ends after 24 hours with no success,RELEASE_READY and operations email,Sample Fail
+PAY-214 / PAY-209,UAT-04b,Retest of notification defect,RELEASE_READY and operations email,Sample Pass
+PAY-218,UAT-05,Duplicate webhook within 2 seconds,Single retry only,Sample Pass
