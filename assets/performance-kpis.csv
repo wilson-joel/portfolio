@@ -1,0 +1,7 @@
+Metric,Definition,Sample value,Proposed owner,Limitation
+Commitment completion,Completed points divided by committed points,86.7%,Delivery lead,Not customer value or productivity
+Production escapes,Count of recorded production defects,9 in each half,Quality lead,Not normalized by releases
+Escape share,Production defects divided by all recorded defects,6.8% then 9.6%,Quality lead,Sensitive to reporting and denominator
+Aged open defects,Open defects older than 15 days,10 of 20,Engineering lead,Snapshot only
+Customer impact,Customers affected and interruption duration,Not available,Operations,Requires incident data
+Escapes per release,Production escapes divided by releases,Not available,Quality lead,Requires release counts

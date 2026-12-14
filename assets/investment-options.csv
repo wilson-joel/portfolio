@@ -1,0 +1,4 @@
+Option,Setup USD,Avoided contacts monthly,Minutes per contact,Hourly rate USD,Monthly recurring USD,Gross capacity value,Net monthly value,Payback months,36 month net value,Downside net monthly,Downside payback
+A,6000,300,6,30,300,=C2*D2/60*E2,=G2-F2,=B2/H2,=H2*36-B2,=G2*0.5-F2,=B2/K2
+B,18000,600,6,30,600,=C3*D3/60*E3,=G3-F3,=B3/H3,=H3*36-B3,=G3*0.5-F3,=B3/K3
+C,45000,820,6,30,900,=C4*D4/60*E4,=G4-F4,=B4/H4,=H4*36-B4,=G4*0.5-F4,=B4/K4

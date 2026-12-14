@@ -1,0 +1,6 @@
+ID,Business requirement,Owner,Test ID,Expected result,Status
+BR-01,Capture business need requester and affected process,Operations,UAT-B01,Complete request gets ID and timestamp; incomplete request prompts correction,Proposed
+BR-02,Assign review owner and record status,BA,UAT-B02,Owner notified and assignment history visible,Proposed
+BR-03,Require mapping and sizing before planning eligibility,Product owner,UAT-B03,Incomplete request returned; complete request eligible only,Proposed
+BR-04,Record priority and exception decisions,Product owner,UAT-B04,Decision rationale owner and date recorded,Proposed
+BR-05,Report intake time and readiness,Process owner,UAT-B05,Report reconciles to timestamps and separates incomplete requests,Proposed

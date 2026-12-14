@@ -1,0 +1,8 @@
+Control,Accountable owner,Evidence,Sample status
+Scope baseline,Business sponsor,Approved requirements and exclusions,Review required
+Invoice accuracy,Finance,Reconciliation including VAT,Critical defect open at snapshot
+Performance coverage,Quality lead,REQ-011 linked test,Gap identified
+Retention coverage,Compliance,REQ-012 linked test,Gap identified
+Change cost review,Change control board,Approved change and cost assessment,Review required
+Release decision,Sponsor,Executed tests and resolved blockers,Not ready at snapshot
+Benefits review,Operations,Comparable routine call baseline and six month result,Proposed
