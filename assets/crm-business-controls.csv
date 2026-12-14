@@ -1,0 +1,6 @@
+ID,Business need,Proposed owner,Control,Acceptance evidence,Status
+INT-01,Consistent customer status,Billing Operations,Approved status mapping and exception hold,Known statuses reconcile and unknown status does not update target,Proposed
+INT-02,Correct account identification,Billing Operations,Required matched customer ID,Missing or unmatched ID rejected and logged,Proposed
+INT-03,Unique invoice reporting,Finance,Duplicate invoice prevention,Repeated invoice ID creates no additional reporting row,Proposed
+INT-04,Accurate invoice reporting,Finance,Amount and date reconciliation,Mismatches flagged for review,Proposed
+IAM-01,Approved access,Business owner,Role approval and application validation,Approval record and actual permissions verified,Proposed
