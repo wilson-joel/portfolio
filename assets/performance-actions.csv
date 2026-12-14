@@ -1,0 +1,6 @@
+ID,Proposed action,Proposed owner,Review point,Evidence required,Status
+A01,Review S11 and S08 escapes,Quality lead,Week 1,Incident and release records,Proposed
+A02,Review DEF-695 and assign resolution owner,Engineering lead,Week 1,Defect history and risk assessment,Proposed
+A03,Validate customer impact,Operations,Week 1,Incident and service records,Proposed
+A04,Agree capacity tradeoffs,Product owner,Next sprint planning,Prioritized remediation options,Proposed
+A05,Review quality and delivery trends,Quality and delivery leads,Next two sprint reviews,Comparable KPI data,Proposed
