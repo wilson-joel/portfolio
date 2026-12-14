@@ -1,0 +1,4 @@
+ID,Illustrative gap,Business risk,Proposed owner,Required evidence,Status
+G01,Missing linked test,Unverified behavior,Quality lead,Approved current protocol and executed result,Proposed review
+G02,Vague privacy acceptance criteria,Unclear access behavior,Business owner and Compliance,Approved testable role and denial criteria,Proposed review
+G03,Outdated specification reference,Evidence may not cover release,Engineering,Current version link and retest disposition,Proposed review
