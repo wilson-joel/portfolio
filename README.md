@@ -10,6 +10,7 @@ Selected business analysis work samples, with more than six years of professiona
 - [Delivery health and quality](analytics.html): original Power BI screenshots, SQL, Excel sample data and SQLite database.
 - [Sprint intake control](intake.html): payments process redesign, Jira story, test traceability and revised charter.
 - [Regulatory traceability](regulatory.html): illustrative requirements gap assessment and validation evidence.
+- [End-to-end delivery in monday.com](delivery.html): fictional customer-portal project with linked requirements, backlog (RICE), Gantt critical path, RAID, UAT and change control; screenshots from the live workspace and a full PDF.
 
 Examples are sanitized, reconstructed or fictional. Proposed requirements and tests are marked as such. The IAM sample preserves 22 event types and outcomes in chronological order, using a subject alias and local evidence references; the original export, exact timestamps and identifying metadata are excluded. The source environment is not established by the export. No credentials or PHI are included. The portfolio illustrates analysis methods; it is not proof of employer outcomes.
 
