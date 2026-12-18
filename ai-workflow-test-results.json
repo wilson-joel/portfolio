@@ -1,0 +1,69 @@
+{
+  "executedAt": "2026-12-18T19:03:19.512Z",
+  "environment": "Node.js v24.24.0",
+  "scope": "Deterministic rules, mock AI response validation and human approval state transitions; no live model calls or production integration.",
+  "passed": 12,
+  "total": 12,
+  "tests": [
+    {
+      "id": "UAT-01",
+      "description": "Incomplete request flags mandatory fields and omitted policy checks",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-02",
+      "description": "Policy conflicts produce three control exceptions",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-03",
+      "description": "Complete rules-only case requires a confirmed human decision",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-04",
+      "description": "Missing synthetic-data confirmation blocks run",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-05",
+      "description": "Sensitive-data pattern blocks run without exporting raw input",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-06",
+      "description": "An unresolved policy conflict cannot be approved but can be returned",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-07",
+      "description": "Mock model output with exact source quote is advisory and requires disposition",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-08",
+      "description": "Mock hallucinated source quotation is rejected and logged",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-09",
+      "description": "Malformed mock AI response fails closed",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-10",
+      "description": "Unavailable model is explicitly recorded and cannot silently approve",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-11",
+      "description": "Accepted AI finding blocks approval pending remediation",
+      "result": "PASS"
+    },
+    {
+      "id": "UAT-12",
+      "description": "Evidence records sequential events, omissions, sources and decisions",
+      "result": "PASS"
+    }
+  ]
+}
