@@ -100,6 +100,24 @@
     @media(max-width:850px){.home .wrap{padding:0 26px}.home .intro{padding:64px 0 48px}.home .intro-grid{grid-template-columns:1fr;gap:35px}.home .intro-aside{max-width:610px}.home .split{grid-template-columns:1fr;gap:22px}.home .home-section{padding:49px 0}.home .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}}
     @media(max-width:550px){.home .wrap{padding:0 19px}.home .top .wrap{padding-top:14px;padding-bottom:14px;gap:12px}.home .nav{gap:12px 17px}.home .nav a{font-size:.86rem}.home .intro{padding:45px 0 42px}.home h1{font-size:3.45rem}.home .lead{font-size:1.02rem}.home .intro-actions{gap:14px}.home .outcomes-grid{grid-template-columns:1fr;gap:0}.home .outcome,.home .outcome:first-child{padding:13px 0;border-left:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(148px,.8fr) minmax(0,1fr);gap:12px;align-items:center}.home .outcome:last-child{border-bottom:0}.home .outcome strong{font-size:1.55rem}.home .outcome span{margin-top:0}.home .outcomes{padding:7px 0}.home .feature-grid,.home .other-grid,.home .credentials{grid-template-columns:1fr}.home .work-head{display:block}.home .job-head{gap:5px 10px}.home .home-section{padding:40px 0}.home .contact-section{padding:40px 0}.home .project-media{aspect-ratio:1.8}.home .foot .wrap{display:flex;gap:10px;justify-content:space-between}.home .foot .wrap>div+div{margin:0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    /* A quiet resume-style layout with a simple work-history timeline. */
+    .home .intro{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+    .home h1{font-size:clamp(2.9rem,6vw,4.8rem);margin-bottom:8px}
+    .home .intro-grid{align-items:center;gap:64px}
+    .home .intro-aside{align-self:center}
+    .home .intro-aside .principle{font-size:1.38rem}
+    .home .home-section{padding:53px 0}
+    .home .experience{border-left:1px solid #c3d0da;margin-left:6px;padding-left:27px}
+    .home .job{position:relative;border:0;padding-bottom:29px}
+    .home .job+.job{border-top:1px solid var(--line);padding-top:22px}
+    .home .job::before{content:"";position:absolute;left:-33px;top:10px;border:2px solid #447496;border-radius:50%;width:8px;height:8px;background:white}
+    .home .job+.job::before{top:32px}
+    .home .job:first-child::before{background:#447496}
+    .home .job-head h3{font-size:1.43rem}
+    .home .job-title{margin-top:4px}
+    .home .project-media{background:#f7f8f9;padding:6px;border-radius:2px}
+    @media(max-width:850px){.home .intro-grid{gap:25px}.home .intro{padding:49px 0 42px}.home .home-section{padding:42px 0}}
+    @media(max-width:550px){.home h1{font-size:3.15rem}.home .intro{padding:38px 0 35px}.home .intro-aside{padding-left:17px}.home .experience{padding-left:20px}.home .job::before{left:-26px}.home .job-head h3{font-size:1.35rem}.home .job-head{display:block}.home .date{display:block;margin-top:3px}.home .home-section{padding:35px 0}}
   </style>
 </head>
 <body class="home">
@@ -116,11 +134,11 @@
     <section class="intro" aria-labelledby="intro-title">
       <div class="wrap intro-grid">
         <div>
-          <p class="kicker">Hello, I'm</p>
-          <h1 id="intro-title">Wilson Joel.</h1>
-          <p class="role">Business Analyst &nbsp;·&nbsp; Houston, Texas</p>
-          <p class="lead">I help teams make sense of business problems, agree on what needs to change and deliver solutions that actually work for the people using them.</p>
-          <p class="lead">Over the past six years, I've worked across financial technology, healthcare software and enterprise systems, from the first conversation with stakeholders to testing a solution before it goes live.</p>
+          <p class="kicker">Hi, I'm</p>
+          <h1 id="intro-title">Wilson Joel</h1>
+          <p class="role">Business Analyst · Houston, Texas</p>
+          <p class="lead">I have six years of experience working with business and technical teams in financial technology, healthcare software and enterprise systems.</p>
+          <p class="lead">My work starts with understanding a business problem, asking the right questions and helping people find a practical way forward.</p>
           <div class="intro-actions">
             <a class="primary-link" href="#work">Explore my work</a>
             <a class="plain-link" href="#experience">View my experience &rsaquo;</a>
@@ -128,32 +146,24 @@
         </div>
         <aside class="intro-aside">
           <p class="principle">Understanding business problems.<br>Finding better ways to solve them.</p>
-          <p><strong>Professional certifications</strong>CBAP® &amp; PMP®</p>
-          <p><strong>Areas of focus</strong>Requirements, process improvement, business systems and decision support</p>
+          <p><strong>CBAP® · PMP® · PMI-ACP®</strong>Business analysis and project delivery</p>
           <p><a href="https://www.linkedin.com/in/wilsonjoel/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:wsejoel@gmail.com">Email me</a></p>
         </aside>
-      </div>
-    </section>
-    <section class="outcomes" aria-label="Selected professional outcomes">
-      <div class="wrap outcomes-grid">
-        <div class="outcome"><strong>80%</strong><span>Faster request intake and routing across 60+ monthly requests</span></div>
-        <div class="outcome"><strong>62% to 96%</strong><span>Requirements-to-test traceability across four platforms</span></div>
-        <div class="outcome"><strong>0</strong><span>Open Severity 1 or 2 defects at CRM and billing Phase 1 go-live</span></div>
       </div>
     </section>
     <section class="home-section" id="about">
       <div class="wrap split">
         <div class="section-heading"><h2>About me</h2></div>
         <div class="prose">
-          <p>I like getting to the root of a problem. When someone brings me a request, my first instinct is to understand why they need it, who is affected and what a successful outcome would look like. Sometimes the best solution isn't the one we started with.</p>
-          <p>Much of my experience has involved working with business users, finance teams, engineers, quality assurance and compliance specialists. I've helped translate their different perspectives into clear requirements and workable decisions.</p>
-          <p>I enjoy the practical side of analysis: mapping a process, asking the uncomfortable clarifying question, validating a report or making sure a requirement can be tested. I value documentation when it helps people make a decision or prevents us from getting something wrong.</p>
+          <p>My path into business analysis began in a Scrum Master role at Semler Scientific, where I worked with two engineering teams. I then moved into compliance and systems analysis, learning how regulated software requirements are documented, tested and traced.</p>
+          <p>At nanoSoft Consulting, my focus grew to include business processes, financial technology and systems integration. I have worked alongside people in operations, finance, engineering, QA and compliance, helping them agree on what a solution needs to do.</p>
+          <p>What I enjoy most is working through a problem with people. Before writing requirements, I want to understand what is slowing the business down and why. I use process maps, SQL and reporting when they help answer those questions.</p>
         </div>
       </div>
     </section>
     <section class="home-section" id="experience">
       <div class="wrap split">
-        <div class="section-heading"><h2>Experience</h2><p>Selected highlights from my professional work.</p></div>
+        <div class="section-heading"><h2>Experience</h2></div>
         <div>
           <ol class="experience">
             <li class="job">
@@ -161,8 +171,8 @@
               <p class="job-title">Business Analyst</p>
               <p>I work across FinTech and enterprise systems engagements, with responsibility for requirements, process improvement, stakeholder alignment and readiness for release.</p>
               <ul>
-                <li>Helped reduce intake and routing time from five days to one by introducing a consistent submission and routing process.</li>
-                <li>Improved requirements-to-test traceability across four platforms and reduced requirements-related UAT defects by 35% year over year.</li>
+                <li>Reduced intake and routing time by 80%, from five days to one across 60+ monthly requests, using standardized submission and automated routing.</li>
+                <li>Improved requirements-to-test traceability from 62% to 96% across four platforms and reduced requirements-related UAT defects by 35% year over year.</li>
                 <li>Coordinated CRM and billing integration validation for eight users across 45+ UAT scenarios, using SQL to reconcile data. The first phase launched with no open Severity 1 or 2 defects.</li>
                 <li>Recommended four roadmap initiatives that received funding, using stakeholder interviews, benchmarking and prioritization.</li>
               </ul>
@@ -176,6 +186,12 @@
                 <li>Turned privacy and security requirements into testable acceptance criteria and helped shorten release cycles from four weeks to three.</li>
               </ul>
             </li>
+            <li class="job">
+              <div class="job-head"><h3>Semler Scientific</h3><span class="date">Dec 2020 – May 2021</span></div>
+              <p class="job-title">Scrum Master (Contract)</p>
+              <p>I supported two engineering teams by facilitating Scrum ceremonies, helping refine the backlog and working with teams to resolve delivery blockers.</p>
+              <p>After this assignment, I transitioned into the Compliance and Systems Analyst role with Semler Scientific.</p>
+            </li>
           </ol>
         </div>
       </div>
@@ -183,7 +199,7 @@
     <section class="home-section" id="work">
       <div class="wrap">
         <div class="work-head">
-          <div><h2>Projects &amp; work samples</h2><p class="section-intro">A few examples of how I approach analysis, prepare requirements, evaluate alternatives and validate solutions.</p></div>
+          <div><h2>Projects &amp; work samples</h2><p class="section-intro">Here are some of the projects and work samples I’ve put together to show how I approach business analysis.</p></div>
         </div>
         <div class="feature-grid">
           <article class="project" id="case1">
@@ -217,7 +233,7 @@
             <article class="other-project" id="case7"><h3><a href="ai-workflow.html">AI-assisted requirements validation</a></h3><p>Exploring controlled intake, exception logging and human review in an interactive requirements workflow.</p><a class="plain-link" href="ai-workflow.html">Try the demonstration &rsaquo;</a></article>
           </div>
         </div>
-        <p class="work-note">The work samples use recreated, fictional or sanitized evidence to protect confidentiality. The professional outcomes above relate to my work experience; the samples illustrate my analysis methods and are not independent proof of those results.</p>
+        <p class="work-note">The work samples use recreated, fictional or sanitized evidence to protect confidentiality. The results in my experience section describe professional outcomes; these examples show my analysis methods and are not independent proof of those results.</p>
       </div>
     </section>
     <section class="home-section" id="credentials">
@@ -250,7 +266,7 @@
     <section class="contact-section" id="contact">
       <div class="wrap split">
         <div><h2>Let's talk.</h2></div>
-        <div><p>I'm always happy to speak with people who care about improving the way a business works. If you'd like to discuss a Business Analyst opportunity or one of my work samples, feel free to reach out.</p><div class="contact-links"><a class="primary-link" href="mailto:wsejoel@gmail.com">Send me an email</a><a class="plain-link" href="https://www.linkedin.com/in/wilsonjoel/">Connect on LinkedIn &rsaquo;</a><a class="plain-link" href="https://github.com/wilson-joel/portfolio">GitHub</a></div></div>
+        <div><p>If you'd like to discuss a Business Analyst opportunity or ask about any of my projects, feel free to get in touch.</p><div class="contact-links"><a class="primary-link" href="mailto:wsejoel@gmail.com">Send me an email</a><a class="plain-link" href="https://www.linkedin.com/in/wilsonjoel/">Connect on LinkedIn &rsaquo;</a><a class="plain-link" href="https://github.com/wilson-joel/portfolio">GitHub</a></div></div>
       </div>
     </section>
   </main>
