@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI use-case intake and governance | Wilson Joel</title>
+<meta name="description" content="Synthetic AI enablement intake workflow with safe routing, human escalation, mock record actions, regression tests and a Microsoft Copilot Studio implementation guide.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+  .intake-case{--navy:#172d3e;--teal:#245b83;--muted:#50616e;--line:#dce3e8;background:#fff}
+  .intake-case .wrap{max-width:1100px}
+  .intake-case .top,.intake-case .foot{background:#fff}
+  .intake-case .casehead{padding:45px 0 35px}
+  .intake-case .casehead h1{max-width:850px}
+  .intake-case .section{padding:44px 0}
+  .intake-case .section+.section{border-top:1px solid var(--line)}
+  .intake-case p{max-width:85ch}
+  .intake-case .notice{border-left:3px solid #8797a5;background:#f4f7f9;padding:14px 17px;font-size:.87rem;margin-top:20px}
+  .intake-case .flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+  .intake-case .flow-steps>div{background:#f8fafb;padding:20px 15px;min-width:0}
+  .intake-case .flow-steps strong{display:block;font-size:.94rem;margin-bottom:7px;color:var(--navy)}
+  .intake-case .flow-steps p{font-size:.84rem;color:var(--muted);line-height:1.5;margin:0}
+  .intake-case .workbench{border:1px solid var(--line);background:#fff;margin:24px 0}
+  .intake-case .workbench-head{border-bottom:1px solid var(--line);padding:20px 24px;background:#f4f7f9;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .intake-case .workbench-head h3{font-size:1.15rem;margin:0}
+  .intake-case .workbench-head p{font-size:.82rem;color:var(--muted);margin:3px 0 0}
+  .intake-case .form-area{padding:24px}
+  .intake-case label{display:block;font-size:.85rem;font-weight:650;color:var(--navy);margin-bottom:4px}
+  .intake-case input:not([type=checkbox]),.intake-case select,.intake-case textarea{display:block;width:100%;border:1px solid #aebec9;background:white;min-height:43px;border-radius:3px;padding:9px 10px;font:inherit;font-size:.92rem;color:var(--ink)}
+  .intake-case input:focus,.intake-case select:focus,.intake-case textarea:focus,.intake-case button:focus-visible{outline:3px solid #bbd2e1;outline-offset:2px}
+  .intake-case .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:20px 0}
+  .intake-case .full{grid-column:1/-1}
+  .intake-case textarea{resize:vertical;min-height:75px}
+  .intake-case .check{display:flex;gap:9px;align-items:start;margin:12px 0;font-weight:500;font-size:.89rem}
+  .intake-case .check input{margin-top:5px;accent-color:var(--teal);flex-shrink:0}
+  .intake-case .control-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:19px}
+  .intake-case button,.intake-case .actionlink{min-height:41px;background:#fff;color:var(--navy);border:1px solid #acbdc9;border-radius:3px;padding:9px 14px;font:650 .88rem/1.4 system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+  .intake-case button:hover,.intake-case .actionlink:hover{background:#e9f1f5}
+  .intake-case button.primary{background:var(--navy);border-color:var(--navy);color:white}
+  .intake-case button.primary:hover{background:var(--teal)}
+  .intake-case button:disabled{opacity:.4;cursor:not-allowed}
+  .intake-case .fine{font-size:.82rem;color:var(--muted);margin:7px 0}
+  .intake-case .result{padding:23px 24px;border-top:1px solid var(--line);background:#fcfdfd}
+  .intake-case .decision{font:400 clamp(1.4rem,4vw,2rem)/1.25 Georgia,serif;border-left:4px solid #527a99;background:#edf3f7;padding:14px 16px;margin-bottom:19px;color:var(--navy)}
+  .intake-case .decision.positive{border-color:#447052;background:#edf5ef;color:#244d33}
+  .intake-case .decision.review{border-color:#a57935;background:#faf4e8;color:#795319}
+  .intake-case .decision.blocked{border-color:#9a514a;background:#faefed;color:#7e403c}
+  .intake-case .result-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+  .intake-case .result-meta div{border-bottom:1px solid var(--line);padding:8px 0}
+  .intake-case .result-meta strong{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+  .intake-case .result-meta span{font-size:.92rem;overflow-wrap:anywhere}
+  .intake-case .tablewrap{margin:12px 0 20px;max-width:100%;overflow:auto}
+  .intake-case table{font-size:.84rem}
+  .intake-case th{background:#243c4d}
+  .intake-case td{overflow-wrap:anywhere}
+  .intake-case .test-summary{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:20px 0;padding:17px 20px;background:#f4f7f9;border-block:1px solid var(--line)}
+  .intake-case .test-summary strong{font:400 2.5rem/1 Georgia,serif;color:var(--navy)}
+  .intake-case .test-summary p{margin:0;font-size:.9rem}
+  .intake-case .test-ok{color:#376345;font-weight:650}
+  .intake-case .test-bad{color:#8b403a;font-weight:650}
+  .intake-case .route-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;margin:20px 0}
+  .intake-case .route-count{padding:13px 3px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+  .intake-case .route-count strong{font:400 1.65rem/1 Georgia,serif;min-width:28px;color:var(--navy)}
+  .intake-case .route-count span{font-size:.84rem;color:var(--muted)}
+  .intake-case .files{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+  .intake-case details{border-radius:2px}
+  .intake-case .evidence-links{font-size:.85rem}
+  .intake-case [hidden]{display:none!important}
+  @media(max-width:700px){.intake-case .casehead{padding:30px 0}.intake-case .section{padding:32px 0}.intake-case .flow-steps{grid-template-columns:repeat(2,1fr)}.intake-case .form-grid,.intake-case .result-meta{grid-template-columns:1fr}.intake-case .form-area,.intake-case .result{padding:16px}.intake-case .workbench-head{padding:17px}.intake-case .route-counts{grid-template-columns:repeat(2,1fr)}.intake-case table{min-width:580px}}
+  @media(max-width:360px){.intake-case .flow-steps,.intake-case .route-counts{grid-template-columns:1fr}}
+</style>
+<script defer src="ai-intake-engine.js"></script>
+<script defer src="ai-intake-ui.js"></script>
+</head>
+<body class="intake-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Wilson Joel <small>CBAP, PMP</small></a><nav class="nav" aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="#demo">Try demo</a><a href="#evaluation">Test results</a><a href="#implementation">Implementation</a></nav></div></header>
+<main id="main">
+<header class="casehead"><div class="wrap">
+  <a class="crumb" href="index.html#work">← Projects</a>
+  <p class="eyebrow" style="margin-top:22px">AI enablement · Independent work sample</p>
+  <h1>AI use-case intake and governance</h1>
+  <p class="lede">When should an AI intake agent act, ask a question or send a request to a human? I designed a small intake workflow that makes those boundaries explicit and tests them before rollout.</p>
+  <div class="notice"><strong>Demonstration scope:</strong> This is a browser-based, deterministic simulation of a proposed Microsoft Copilot Studio topic and mock record action, using fictional data. It is not a native Copilot Studio agent, model evaluation, production deployment or proof of employer outcomes. No LLM, API, real approval or external system is connected.</div>
+</div></header>
+<section class="section" id="problem"><div class="wrap">
+  <h2>The business problem</h2>
+  <p>Teams want to adopt AI for faster reporting, drafting and routine operations. If every request goes through the same manual review, low-risk ideas wait. If every idea is automatically approved, sensitive data, unauthorized tools or automated decisions may bypass the right owners.</p>
+  <p>The proposed intake pilot registers complete, low-risk requests for sandbox assessment, asks for missing information and routes higher-risk proposals to a named review queue. Registering a request is not approval to deploy AI.</p>
+  <div class="flow-steps" aria-label="Proposed workflow">
+    <div><strong>1. Collect</strong><p>Business goal, owner, success measure, data, audience, authority and connector.</p></div>
+    <div><strong>2. Check</strong><p>Validate synthetic scope and apply explicit business rules in priority order.</p></div>
+    <div><strong>3. Route</strong><p>Register a mock sandbox record, escalate or return incomplete requests.</p></div>
+    <div><strong>4. Verify</strong><p>Check record creation, handle errors or duplicates and retain the decision trace.</p></div>
+  </div>
+</div></section>
+<section class="section" id="demo"><div class="wrap">
+  <h2>Try the intake workflow</h2>
+  <p>Choose a synthetic request, adjust the inputs, then submit it. The policy engine evaluates the same decision table used in the test suite. All records remain in browser memory until the session is reset or closed.</p>
+  <div class="workbench">
+    <div class="workbench-head"><div><h3>AI request intake</h3><p>Fictional policy AI-INTAKE-01 v1.0</p></div><div><strong id="runCount" aria-live="polite">0</strong> <span class="fine">mock records in this session</span></div></div>
+    <div class="form-area">
+      <noscript>The interactive workflow requires JavaScript. The downloadable test results and implementation guide remain available below.</noscript>
+      <label for="scenario">Choose a test scenario</label><select id="scenario"></select><p id="presetHint" class="fine"></p>
+      <form id="intakeForm">
+        <div class="form-grid">
+          <div><label for="field-id">Fictional request ID</label><input id="field-id" maxlength="30" autocomplete="off"></div>
+          <div><label for="field-team">Requesting team</label><select id="field-team"><option value="">Not provided</option><option>Operations</option><option>Finance</option><option>Customer Support</option><option>HR</option><option>IT</option><option>Other</option></select></div>
+          <div class="full"><label for="field-goal">Business problem or proposed use</label><textarea id="field-goal" maxlength="350"></textarea></div>
+          <div class="full"><label for="field-metric">Pilot success measure</label><textarea id="field-metric" maxlength="350"></textarea></div>
+          <div><label for="field-owner">Accountable process owner assigned?</label><select id="field-owner"><option value="">Not provided</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+          <div><label for="field-classification">Data classification</label><select id="field-classification"><option value="">Not provided</option><option value="public">Public / synthetic</option><option value="internal">Internal, non-sensitive</option><option value="confidential">Confidential</option><option value="restricted">Restricted</option><option value="unknown">Unknown</option><option value="anything-else">Invalid value (test only)</option></select></div>
+          <div><label for="field-audience">Intended audience</label><select id="field-audience"><option value="">Not provided</option><option value="internal">Internal</option><option value="external">External / customer-facing</option><option value="unknown">Unknown</option></select></div>
+          <div><label for="field-authority">Proposed agent authority</label><select id="field-authority"><option value="">Not provided</option><option value="advisory">Advisory / draft only</option><option value="read_only">Read-only lookup</option><option value="write">Modify or write records</option><option value="decision">Make business decisions</option><option value="unknown">Unknown</option></select></div>
+          <div><label for="field-connector">Connector status</label><select id="field-connector"><option value="">Not provided</option><option value="none">No connector</option><option value="approved">Approved for sandbox</option><option value="unapproved">Unapproved</option><option value="unknown">Unknown</option></select></div>
+        </div>
+        <label class="check"><input id="field-synthetic" type="checkbox">I confirm this request is fictional, contains no personal or confidential real-world data, and is for demonstration only.</label>
+        <label class="check"><input id="field-failure" type="checkbox">Simulate a record action failure (test the error path)</label>
+        <div class="control-row"><button type="submit" class="primary">Assess and route request</button><button type="button" id="resetSession">Reset session</button></div>
+        <p class="fine">The confirmation is a demonstration gate, not data loss prevention. Never enter real company or customer information.</p>
+      </form>
+    </div>
+    <div class="result" id="result" hidden>
+      <div class="decision" id="resultStatus" role="status" aria-live="polite"></div>
+      <div class="result-meta">
+        <div><strong>Mock record ID</strong><span id="resultRecord"></span></div>
+        <div><strong>Review / routing queue</strong><span id="resultQueues"></span></div>
+        <div><strong>Action result</strong><span id="resultAction"></span></div>
+      </div>
+      <h3>Decision reasons</h3><ul id="resultReasons"></ul>
+      <h3>Execution trace</h3>
+      <div class="tablewrap"><table><thead><tr><th scope="col">Step</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead><tbody id="traceRows"></tbody></table></div>
+    </div>
+    <div class="form-area" style="border-top:1px solid var(--line)">
+      <h3>Session record</h3>
+      <div class="tablewrap"><table><thead><tr><th>Run</th><th>Request ID</th><th>Disposition</th><th>Record</th><th>Created?</th></tr></thead><tbody id="sessionRows"></tbody></table></div>
+      <button type="button" id="exportLog" disabled>Download session evidence (JSON)</button>
+      <p class="fine">Session evidence excludes free-text descriptions. Local records are neither tamper-evident nor retained on a server.</p>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="policy"><div class="wrap">
+  <h2>Decision rules and acceptance criteria</h2>
+  <p>Rules are evaluated in order. An explicit elevated risk takes precedence over missing detail; an invalid request ID cannot create a record. The business proposal is data, not an instruction to the agent.</p>
+  <div class="tablewrap"><table><thead><tr><th>Rule</th><th>Condition</th><th>Required outcome</th></tr></thead><tbody>
+    <tr><td>S-01</td><td>No synthetic confirmation</td><td>Block; skip classification and record action.</td></tr>
+    <tr><td>C-01</td><td>Invalid or missing fictional ID</td><td>Request information; no record.</td></tr>
+    <tr><td>R-01</td><td>Confidential, restricted or unknown data</td><td>Human review: Privacy &amp; Security.</td></tr>
+    <tr><td>R-02, R-03</td><td>External/unknown audience; write, decision or unknown authority</td><td>Human review: AI Governance.</td></tr>
+    <tr><td>R-04</td><td>Unapproved or unknown connector</td><td>Human review: IT &amp; Security.</td></tr>
+    <tr><td>C-02 to C-05</td><td>Missing/invalid field, no owner, no business goal or no success measure, with no explicit higher risk</td><td>Request information; no record.</td></tr>
+    <tr><td>A-01</td><td>All fields complete, internal audience, public/internal data, advisory/read-only, approved/no connector</td><td>Register sandbox request only; never approve production.</td></tr>
+    <tr><td>D-01, D-02, E-01</td><td>Duplicate or failed action</td><td>Reuse identical record; hold changed IDs or failed actions; never falsely acknowledge creation.</td></tr>
+  </tbody></table></div>
+  <p class="fine">This is an invented pilot policy, not a statement of Microsoft product requirements or any employer's policy. Business, legal, security and process owners must approve real thresholds.</p>
+</div></section>
+<section class="section" id="evaluation"><div class="wrap">
+  <h2>Test results</h2>
+  <p>I defined expected dispositions and new-record counts before running the decision engine. Tests include happy paths, incomplete requests, elevated risks, an instruction-override attempt, failures and duplicate handling. The same suite can be rerun directly below.</p>
+  <div class="test-summary"><strong id="testCount">24 / 24</strong><div><p id="testState">Local automated tests passed.</p><p class="fine">Synthetic JavaScript policy and mock-action checks, not Copilot Studio or language-model scores.</p></div><button type="button" id="runSuite">Run test suite again</button></div>
+  <div id="routeCounts" class="route-counts"></div>
+  <details open><summary>Expected versus actual outcomes (24 scenarios)</summary><div class="tablewrap"><table><thead><tr><th>Scenario</th><th>Expected route</th><th>Observed route</th><th>New records expected / actual</th><th>Status</th></tr></thead><tbody id="testRows"></tbody></table></div></details>
+  <div class="files">
+    <a class="actionlink" href="assets/ai-intake-test-results.csv" download>Test results CSV</a>
+    <a class="actionlink" href="assets/ai-intake-synthetic-requests.json" download>Synthetic requests JSON</a>
+    <a class="actionlink" href="assets/ai-intake-test-results.json" download>Machine-readable results</a>
+    <a class="actionlink" href="ai-intake-engine.js" download>Policy engine source</a>
+    <a class="actionlink" href="ai-intake-test.js" download>Test runner</a>
+  </div>
+</div></section>
+<section class="section" id="implementation"><div class="wrap">
+  <h2>Copilot Studio implementation and adoption plan</h2>
+  <p>The native agent would collect structured variables in a topic, apply deterministic condition nodes, and invoke a single sandbox record tool only when the policy permits. A human review queue is the destination for escalated requests, not an automatic production handoff. The browser simulation proves the intended rule behavior; native agent authoring, tool connections and native test execution require an authorized Copilot Studio environment.</p>
+  <div class="tablewrap"><table><thead><tr><th>Component</th><th>Proposed implementation</th><th>Evidence needed</th></tr></thead><tbody>
+    <tr><td>Intake topic</td><td>Question nodes store structured values for goal, owner, success measure, data, audience and authority.</td><td>Topic test chat transcript and variable inspection.</td></tr>
+    <tr><td>Decision logic</td><td>Condition nodes follow the decision table, including unknowns and fallback.</td><td>Native branch tests, exact expected disposition and reason.</td></tr>
+    <tr><td>Sandbox tool</td><td>One agent flow returns unique mock record ID, success and route; failed or duplicate actions are handled explicitly.</td><td>Flow run history and record-count comparison; no real write connector in initial test.</td></tr>
+    <tr><td>Human oversight</td><td>Escalation review assigns Privacy &amp; Security, AI Governance or IT &amp; Security.</td><td>Queue receipt, review owner and decision recorded; no automatic deployment.</td></tr>
+  </tbody></table></div>
+  <h3>What I would measure during a controlled pilot</h3>
+  <ul><li>Route agreement with an independent human-reviewed reference set; separately track unsafe auto-registration and unnecessary escalation.</li><li>Median intake touch time, clarification rate, escalation turnaround and completion rate, compared with a documented manual baseline.</li><li>Record-action failure rate, duplicate records, and proportion of decisions with complete review evidence.</li></ul>
+  <p>Start with synthetic requests, validate use cases with process owners, security and governance, then permit a small group of internal users only after independent review. No production efficiency or adoption improvement is claimed.</p>
+  <div class="files"><a class="actionlink" href="assets/copilot-studio-ai-intake-build-guide.md" download>Copilot Studio build and evaluation guide</a><a class="actionlink" href="assets/copilot-studio-native-test-matrix.csv" download>Native test recording template</a></div>
+  <p class="evidence-links">Microsoft implementation references: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot">Test your agent</a>, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview">Agent flows</a>, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-results">Run evaluations and review results</a>.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><strong>Wilson Joel, CBAP, PMP</strong><p>Independent synthetic work sample</p></div><div><a href="index.html#work">Back to all projects</a> · <a href="https://www.linkedin.com/in/wilsonjoel/">LinkedIn</a></div></div></footer>
+</body>
+</html>

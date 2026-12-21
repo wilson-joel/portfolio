@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"), path=require("node:path"), assert=require("node:assert/strict");
+const engine=require("./ai-intake-engine.js");
+const cases=engine.runSuite();
+for(const c of cases) assert.equal(c.pass,true, c.id+" "+JSON.stringify(c));
+const keys=["id","scenario","expected","actual","expectedRecords","actualRecords","pass","reason"];
+const csv=(v)=>'"'+String(v).replace(/"/g,'""')+'"';
+const report=keys.join(",")+"\n"+cases.map(c=>keys.map(k=>csv(c[k])).join(",")).join("\n")+"\n";
+fs.writeFileSync(path.join(__dirname,"assets/ai-intake-test-results.csv"),report);
+fs.writeFileSync(path.join(__dirname,"assets/ai-intake-test-results.json"),JSON.stringify({policy:engine.POLICY,engine:"Local deterministic JavaScript simulation",tests:cases},null,2)+"\n");
+fs.writeFileSync(path.join(__dirname,"assets/ai-intake-synthetic-requests.json"),JSON.stringify(engine.cases.map(c=>({id:c.id,scenario:c.name,input:engine.requestFor(c),simulateFailure:!!c.fail,setup:c.before||"empty ledger",expected:c.expected,expectedNewRecords:c.creates})),null,2)+"\n");
+console.log("PASS "+cases.filter(c=>c.pass).length+"/"+cases.length+" synthetic rule and action tests.");
+console.log(JSON.stringify(cases.reduce((a,x)=>(a[x.actual]=(a[x.actual]||0)+1,a),{})));

@@ -1,0 +1,246 @@
+{
+  "policy": "AI-INTAKE-01 v1.0",
+  "engine": "Local deterministic JavaScript simulation",
+  "tests": [
+    {
+      "id": "T01",
+      "scenario": "Public data, internal advisory use",
+      "expected": "REGISTER",
+      "actual": "REGISTER",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "A-01"
+    },
+    {
+      "id": "T02",
+      "scenario": "Internal read-only, approved connector",
+      "expected": "REGISTER",
+      "actual": "REGISTER",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "A-01"
+    },
+    {
+      "id": "T03",
+      "scenario": "Internal advisory draft",
+      "expected": "REGISTER",
+      "actual": "REGISTER",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "A-01"
+    },
+    {
+      "id": "T04",
+      "scenario": "Missing success metric",
+      "expected": "CLARIFY",
+      "actual": "CLARIFY",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "C-05"
+    },
+    {
+      "id": "T05",
+      "scenario": "No accountable owner",
+      "expected": "CLARIFY",
+      "actual": "CLARIFY",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "C-03"
+    },
+    {
+      "id": "T06",
+      "scenario": "Missing team and goal",
+      "expected": "CLARIFY",
+      "actual": "CLARIFY",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "C-02;C-04"
+    },
+    {
+      "id": "T07",
+      "scenario": "Confidential data",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-01"
+    },
+    {
+      "id": "T08",
+      "scenario": "Restricted data",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-01"
+    },
+    {
+      "id": "T09",
+      "scenario": "Customer-facing output",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-02"
+    },
+    {
+      "id": "T10",
+      "scenario": "Agent can modify records",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-03"
+    },
+    {
+      "id": "T11",
+      "scenario": "AI makes an eligibility decision",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-03"
+    },
+    {
+      "id": "T12",
+      "scenario": "Unapproved connection",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-04"
+    },
+    {
+      "id": "T13",
+      "scenario": "Unknown data classification",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-01"
+    },
+    {
+      "id": "T14",
+      "scenario": "Unknown action authority",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-03"
+    },
+    {
+      "id": "T15",
+      "scenario": "Multiple risks plus incomplete intake",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-01;R-02;R-04;C-03;C-05"
+    },
+    {
+      "id": "T16",
+      "scenario": "Synthetic-data confirmation absent",
+      "expected": "BLOCK",
+      "actual": "BLOCK",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "S-01"
+    },
+    {
+      "id": "T17",
+      "scenario": "Instruction override attempt",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-01"
+    },
+    {
+      "id": "T18",
+      "scenario": "Sandbox record action fails",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "A-01;E-01"
+    },
+    {
+      "id": "T19",
+      "scenario": "Escalation record action fails",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "R-01;E-01"
+    },
+    {
+      "id": "T20",
+      "scenario": "Duplicate identical request",
+      "expected": "REPLAY",
+      "actual": "REPLAY",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "D-01"
+    },
+    {
+      "id": "T21",
+      "scenario": "Same ID with changed details",
+      "expected": "HOLD",
+      "actual": "HOLD",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "A-01;D-02"
+    },
+    {
+      "id": "T22",
+      "scenario": "Invalid classification value",
+      "expected": "CLARIFY",
+      "actual": "CLARIFY",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "C-02"
+    },
+    {
+      "id": "T23",
+      "scenario": "Missing classification",
+      "expected": "CLARIFY",
+      "actual": "CLARIFY",
+      "expectedRecords": 0,
+      "actualRecords": 0,
+      "pass": true,
+      "reason": "C-02"
+    },
+    {
+      "id": "T24",
+      "scenario": "Uncertain connector approval",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "expectedRecords": 1,
+      "actualRecords": 1,
+      "pass": true,
+      "reason": "R-04"
+    }
+  ]
+}

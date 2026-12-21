@@ -128,6 +128,13 @@
     .home .intro-meta strong{font-weight:600}
     @media(max-width:850px){.home .intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,.68fr);gap:28px}.home .portrait-aside{max-width:300px}.home .portrait figcaption{font-size:.98rem}}
     @media(max-width:620px){.home .intro-grid{grid-template-columns:1fr;gap:25px}.home .portrait-aside{justify-self:start;max-width:210px;grid-row:1}.home .portrait figcaption{font-size:.94rem;line-height:1.4;margin-top:8px}.home .intro-meta{gap:5px 14px}.home .intro-meta span{white-space:nowrap}}
+    .home .ai-intake-feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;border-block:1px solid var(--line);padding:21px 0;margin:0 0 30px}
+    .home .ai-intake-feature h3{font-size:1.6rem;margin:0 0 6px}
+    .home .ai-intake-feature h3 a{color:var(--ink);text-decoration:none}
+    .home .ai-intake-feature h3 a:hover{color:var(--teal);text-decoration:underline}
+    .home .ai-intake-feature p{font-size:.92rem;color:var(--muted);margin:0 0 7px;max-width:75ch}
+    .home .ai-intake-feature .project-tools{font-size:.76rem;font-weight:600;color:#526d80;margin:0}
+    @media(max-width:650px){.home .ai-intake-feature{grid-template-columns:1fr;gap:10px}}
   </style>
 </head>
 <body class="home">
@@ -213,6 +220,14 @@
         <div class="work-head">
           <div><h2>Projects &amp; work samples</h2><p class="section-intro">Here are some of the projects and work samples I’ve put together to show how I approach business analysis.</p></div>
         </div>
+        <article class="ai-intake-feature" id="case8">
+          <div>
+            <h3><a href="ai-intake.html">AI use-case intake and governance</a></h3>
+            <p>A synthetic AI adoption intake workflow: decide when an agent can register a sandbox request, ask for information or escalate to a human. Includes 24 automated policy and mock-action checks, plus a Copilot Studio implementation guide.</p>
+            <p class="project-tools">AI enablement · Copilot Studio design · Human review · UAT</p>
+          </div>
+          <a class="plain-link" href="ai-intake.html">Try the intake workflow &rsaquo;</a>
+        </article>
         <div class="feature-grid">
           <article class="project" id="case1">
             <a class="project-media" href="intake.html" aria-label="Open business request intake case study"><img loading="lazy" src="assets/case-intake-maps-As-is.png" alt="Current-state process map for sprint intake"></a>
@@ -287,3 +302,4 @@
   </footer>
 </body>
 </html>
+
