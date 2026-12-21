@@ -118,6 +118,16 @@
     .home .project-media{background:#f7f8f9;padding:6px;border-radius:2px}
     @media(max-width:850px){.home .intro-grid{gap:25px}.home .intro{padding:49px 0 42px}.home .home-section{padding:42px 0}}
     @media(max-width:550px){.home h1{font-size:3.15rem}.home .intro{padding:38px 0 35px}.home .intro-aside{padding-left:17px}.home .experience{padding-left:20px}.home .job::before{left:-26px}.home .job-head h3{font-size:1.35rem}.home .job-head{display:block}.home .date{display:block;margin-top:3px}.home .home-section{padding:35px 0}}
+    /* A real portrait, presented simply with the original square framing. */
+    .home .intro-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:68px;align-items:center}
+    .home .portrait-aside{margin:0;max-width:340px;width:100%;border:0;padding:0;justify-self:end}
+    .home .portrait{margin:0}
+    .home .portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:2px}
+    .home .portrait figcaption{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.45;margin-top:13px;color:var(--muted)}
+    .home .intro-meta{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin:20px 0 0;font-size:.82rem;color:var(--muted)}
+    .home .intro-meta strong{font-weight:600}
+    @media(max-width:850px){.home .intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,.68fr);gap:28px}.home .portrait-aside{max-width:300px}.home .portrait figcaption{font-size:.98rem}}
+    @media(max-width:620px){.home .intro-grid{grid-template-columns:1fr;gap:25px}.home .portrait-aside{justify-self:start;max-width:210px;grid-row:1}.home .portrait figcaption{font-size:.94rem;line-height:1.4;margin-top:8px}.home .intro-meta{gap:5px 14px}.home .intro-meta span{white-space:nowrap}}
   </style>
 </head>
 <body class="home">
@@ -143,11 +153,13 @@
             <a class="primary-link" href="#work">Explore my work</a>
             <a class="plain-link" href="#experience">View my experience &rsaquo;</a>
           </div>
+          <p class="intro-meta"><strong>CBAP® · PMP® · PMI-ACP®</strong><span><a href="https://www.linkedin.com/in/wilsonjoel/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:wsejoel@gmail.com">Email me</a></span></p>
         </div>
-        <aside class="intro-aside">
-          <p class="principle">Understanding business problems.<br>Finding better ways to solve them.</p>
-          <p><strong>CBAP® · PMP® · PMI-ACP®</strong>Business analysis and project delivery</p>
-          <p><a href="https://www.linkedin.com/in/wilsonjoel/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:wsejoel@gmail.com">Email me</a></p>
+        <aside class="intro-aside portrait-aside">
+          <figure class="portrait">
+            <img src="assets/wilson-joel-headshot.webp" alt="Professional portrait of Wilson Joel" width="2048" height="2048" fetchpriority="high" decoding="async">
+            <figcaption>Understanding business problems.<br>Finding better ways to solve them.</figcaption>
+          </figure>
         </aside>
       </div>
     </section>
